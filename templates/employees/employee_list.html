@@ -1,0 +1,61 @@
+
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Employee Directory</h1>
+        <p>Manage employee information and records.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'employee_create' %}">+ Add Employee</a>
+</div>
+
+<form method="GET" class="search-form">
+    <input type="text" name="q" value="{{ query }}"
+           placeholder="Search by name, department or email">
+    <button class="btn btn-dark" type="submit">Search</button>
+    <a class="btn btn-light" href="{% url 'employee_list' %}">Clear</a>
+</form>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.department }}</td>
+                <td>{{ employee.designation }}</td>
+                <td>₹{{ employee.salary }}</td>
+                <td class="actions">
+                    <a class="action-view"
+                       href="{% url 'employee_detail' employee.id %}">View</a>
+                    <a class="action-edit"
+                       href="{% url 'employee_update' employee.id %}">Edit</a>
+                    <a class="action-delete"
+                       href="{% url 'employee_delete' employee.id %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty">
+                    No employees found. Add your first employee.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

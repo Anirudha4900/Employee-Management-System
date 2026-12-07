@@ -1,0 +1,24 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Employee Details</h1>
+
+    <div class="details-grid">
+        <div><strong>Employee ID</strong><span>{{ employee.id }}</span></div>
+        <div><strong>Name</strong><span>{{ employee.name }}</span></div>
+        <div><strong>Email</strong><span>{{ employee.email }}</span></div>
+        <div><strong>Phone</strong><span>{{ employee.phone }}</span></div>
+        <div><strong>Department</strong><span>{{ employee.department }}</span></div>
+        <div><strong>Designation</strong><span>{{ employee.designation }}</span></div>
+        <div><strong>Salary</strong><span>₹{{ employee.salary }}</span></div>
+        <div><strong>Joining Date</strong><span>{{ employee.joining_date }}</span></div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn btn-primary"
+           href="{% url 'employee_update' employee.id %}">Edit Employee</a>
+        <a class="btn btn-light" href="{% url 'employee_list' %}">Back</a>
+    </div>
+</div>
+{% endblock %}
